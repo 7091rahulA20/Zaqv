@@ -1,0 +1,18 @@
+# Search & AI Search Crawlers (Indexing & Answer Retrieval)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Default rule for all crawlers
+User-agent: *
+Allow: /
+
+Sitemap: https://rsagency.com/sitemap.xml
