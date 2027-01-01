@@ -1,58 +1,58 @@
 export const SITE_URL =
-  import.meta.env.VITE_SITE_URL || 'https://rsagency.com'
+  (import.meta.env.VITE_SITE_URL || 'https://zaqv.vercel.app').replace(/\/+$/, '')
 
-export const SITE_NAME = 'RSAGENCY Tools'
+export const SITE_NAME = 'ZAQV'
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/after-redesign.svg`
 
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'All-in-One Online Tools | Free Resume, Design & Productivity Hub',
+    title: 'ZAQV — Free All-in-One Online Tools & Design Hub',
     description:
-      'Everything you need to create professional resumes, PVC ID cards, passport-size photos and stunning designs — explore useful online creation tools in one simple hub.',
+      'Explore ZAQV for curated online AI writing, design, marketing, productivity, and developer tools collected in one fast, easy-to-use web hub.',
     robots: 'index, follow',
   },
   tools: {
     path: '/tools',
-    title: 'Explore Online Tools Collection | RSAGENCY Tools',
+    title: 'Explore Curated Online Tools Collection | ZAQV',
     description:
-      'Browse and search curated online tools across AI & Writing, Design, Marketing, Productivity, and Developer categories in one convenient platform.',
+      'Browse and search ZAQV’s curated online tools across AI & Writing, Design, Marketing, Productivity, and Developer categories in one convenient place.',
     robots: 'index, follow',
   },
   about: {
     path: '/about',
-    title: 'About Our Platform | RSAGENCY Tools',
+    title: 'About ZAQV — All-in-One Online Tools Platform',
     description:
-      'Learn about our All-in-One Online Tools Platform and our mission to make everyday digital creation simple, useful, and accessible to everyone.',
+      'Learn about ZAQV and our mission to make everyday digital creation simple, useful, and accessible to students, professionals, and creators.',
     robots: 'index, follow',
   },
   contact: {
     path: '/contact',
-    title: 'Contact Us | RSAGENCY Tools',
+    title: 'Contact ZAQV — Questions & Support | ZAQV Tools',
     description:
-      'Have a question, suggestion, or need help using our online tools? Get in touch with the RSAGENCY Tools team.',
+      'Have a question, suggestion, or need help using online tools on ZAQV? Get in touch with our team using the contact form.',
     robots: 'index, follow',
   },
   guides: {
     path: '/guides',
-    title: 'How-To Guides & Workflows | RSAGENCY Tools',
+    title: 'Practical Online Tool Guides & Workflows | ZAQV',
     description:
-      'Practical, step-by-step guides on choosing AI writing tools, preparing clean portrait and poster designs, and organizing daily productivity workflows.',
+      'Read practical, step-by-step ZAQV guides on choosing AI writing tools, preparing clean portrait and poster designs, and organizing daily work.',
     robots: 'index, follow',
   },
   privacy: {
     path: '/privacy-policy',
-    title: 'Privacy Policy | RSAGENCY Tools',
+    title: 'Privacy Policy | ZAQV Online Tools Platform',
     description:
-      'Read how RSAGENCY Tools handles search state, external tool links, contact inquiries, and optional analytics.',
+      'Read how ZAQV handles local browser search state, external tool links, contact inquiries, and optional analytics.',
     robots: 'index, follow',
   },
   terms: {
     path: '/terms',
-    title: 'Terms and Conditions | RSAGENCY Tools',
+    title: 'Terms and Conditions | ZAQV Online Tools Platform',
     description:
-      'Review the terms and conditions for using the RSAGENCY Tools online directory and informational guides.',
+      'Review the terms and conditions for using the ZAQV all-in-one online tools directory and informational guides.',
     robots: 'index, follow',
   },
 }

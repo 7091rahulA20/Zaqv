@@ -82,6 +82,20 @@ export default function ToolDetailPage({ tool, onNavigatePath }) {
             >
               How-To Guides
             </a>
+            <a
+              href="/about"
+              onClick={handleLinkClick('/about')}
+              className="inline-flex items-center rounded-full border border-[#DCD2B9] bg-[#FFFDF6] px-5 py-3 text-xs font-semibold text-[#69675C] transition-colors hover:border-[#063D2D] hover:text-[#063D2D]"
+            >
+              About ZAQV
+            </a>
+            <a
+              href="/contact"
+              onClick={handleLinkClick('/contact')}
+              className="inline-flex items-center rounded-full border border-[#DCD2B9] bg-[#FFFDF6] px-5 py-3 text-xs font-semibold text-[#69675C] transition-colors hover:border-[#063D2D] hover:text-[#063D2D]"
+            >
+              Contact Us
+            </a>
           </div>
         </div>
 

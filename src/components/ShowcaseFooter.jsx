@@ -37,11 +37,11 @@ export default function ShowcaseFooter({
               className="flex items-center gap-3.5"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5B629] font-hand text-xl font-bold text-[#082F25]">
-                RS
+                Z.
               </div>
               <div>
                 <p className="font-display text-base font-bold text-[#FFFDF6]">
-                  RSAGENCY Tools
+                  ZAQV
                 </p>
                 <p className="text-xs text-[#DCD2B9]">
                   All-in-One Online Tools Platform
@@ -115,7 +115,7 @@ export default function ShowcaseFooter({
         {/* Bottom horizontal divider & copyright */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#1A4D3E] pt-6 text-xs text-[#DCD2B9] sm:flex-row">
           <p className="flex items-center gap-1.5">
-            <span>© 2027 RSAGENCY Tools. Made for everyday creation</span>
+            <span>© 2027 ZAQV. Made for everyday creation</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"

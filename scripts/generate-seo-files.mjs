@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const siteUrl = (process.env.VITE_SITE_URL || 'https://rsagency.com').replace(/\/+$/, '')
+const siteUrl = (process.env.VITE_SITE_URL || 'https://zaqv.vercel.app').replace(/\/+$/, '')
 const lastmod = new Date().toISOString().split('T')[0]
 
 // Extract tool IDs and guide slugs directly from source data

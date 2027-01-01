@@ -5,11 +5,11 @@ const legalContent = {
     eyebrow: 'Trust & Transparency',
     title: 'Privacy Policy',
     intro:
-      'This Privacy Policy explains how RSAGENCY Tools handles information when you browse our online tools directory.',
+      'This Privacy Policy explains how ZAQV handles information when you browse our online tools directory.',
     sections: [
       {
         heading: '1. Directory & External Tools',
-        body: 'RSAGENCY Tools is a curated directory that links to third-party online tools. When you click "Open Tool", you leave our website and interact directly with that external tool under its own privacy policy and terms.',
+        body: 'ZAQV is a curated directory that links to third-party online tools. When you click "Open Tool", you leave our website and interact directly with that external tool under its own privacy policy and terms.',
       },
       {
         heading: '2. Search & Local Browser State',
@@ -29,15 +29,15 @@ const legalContent = {
     eyebrow: 'Platform Guidelines',
     title: 'Terms and Conditions',
     intro:
-      'By accessing and using RSAGENCY Tools, you agree to the following straightforward terms.',
+      'By accessing and using ZAQV, you agree to the following straightforward terms.',
     sections: [
       {
         heading: '1. Purpose of the Platform',
-        body: 'RSAGENCY Tools provides an organized directory and informational guides for online productivity, design, AI writing, marketing, and developer tools.',
+        body: 'ZAQV provides an organized directory and informational guides for online productivity, design, AI writing, marketing, and developer tools.',
       },
       {
         heading: '2. Third-Party Links & Services',
-        body: 'Each listed tool links to an independent external website. RSAGENCY Tools does not own, operate, or control third-party tools and is not responsible for their availability, pricing, or terms of service.',
+        body: 'Each listed tool links to an independent external website. ZAQV does not own, operate, or control third-party tools and is not responsible for their availability, pricing, or terms of service.',
       },
       {
         heading: '3. Acceptable Use',

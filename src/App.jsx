@@ -7,6 +7,7 @@ import GuidesPage from './components/GuidesPage.jsx'
 import Header from './components/Header.jsx'
 import HeroSection from './components/HeroSection.jsx'
 import LegalPage from './components/LegalPage.jsx'
+import NotFoundPage from './components/NotFoundPage.jsx'
 import ProjectGrid from './components/ProjectGrid.jsx'
 import SeoHead from './components/SeoHead.jsx'
 import ShowcaseFooter from './components/ShowcaseFooter.jsx'
@@ -27,10 +28,12 @@ const PAGE_LABELS = {
   guideDetail: '05 / GUIDE',
   privacy: 'LEGAL / PRIVACY',
   terms: 'LEGAL / TERMS',
+  notFound: '404 / NOT FOUND',
 }
 
 function parseRoute() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (pathname === '/') return { page: 'home', slug: null }
   if (pathname === '/tools') return { page: 'tools', slug: null }
   if (pathname === '/about') return { page: 'about', slug: null }
   if (pathname === '/contact') return { page: 'contact', slug: null }
@@ -41,13 +44,15 @@ function parseRoute() {
     const slug = pathname.slice('/tools/'.length)
     const matched = tools.find((item) => item.id === slug)
     if (matched) return { page: 'toolDetail', slug: matched.id }
+    return { page: 'notFound', slug: null }
   }
   if (pathname.startsWith('/guides/')) {
     const slug = pathname.slice('/guides/'.length)
     const matched = guides.find((item) => item.slug === slug)
     if (matched) return { page: 'guideDetail', slug: matched.slug }
+    return { page: 'notFound', slug: null }
   }
-  return { page: 'home', slug: null }
+  return { page: 'notFound', slug: null }
 }
 
 function getInitialQuery() {
@@ -151,52 +156,79 @@ export default function App() {
       },
     }
 
+    if (route.page === 'notFound') {
+      return {
+        title: `404 — Page Not Found | ${SITE_NAME}`,
+        description:
+          'The requested page could not be found on ZAQV. Explore our curated online tools directory.',
+        path: window.location.pathname || '/404',
+        robots: 'noindex, follow',
+        jsonLd: [organizationSchema, websiteSchema],
+      }
+    }
+
     if (route.page === 'toolDetail' && activeTool) {
       const toolSeo = getToolSeo(activeTool)
       const canonical = `${SITE_URL}${toolSeo.path}`
+      const graph = [
+        organizationSchema,
+        websiteSchema,
+        {
+          '@type': 'WebPage',
+          '@id': `${canonical}#webpage`,
+          url: canonical,
+          name: toolSeo.title,
+          description: toolSeo.description,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Explore Tools',
+              item: `${SITE_URL}/tools`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: activeTool.name,
+              item: canonical,
+            },
+          ],
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: activeTool.name,
+          applicationCategory: activeTool.category,
+          operatingSystem: 'Web',
+          url: activeTool.link,
+          description: activeTool.description,
+        },
+      ]
+
+      if (toolSeo.faqs && toolSeo.faqs.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: toolSeo.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
+          })),
+        })
+      }
+
       return {
         title: toolSeo.title,
         description: toolSeo.description,
         path: toolSeo.path,
         robots: 'index, follow',
-        jsonLd: [
-          organizationSchema,
-          websiteSchema,
-          {
-            '@type': 'WebPage',
-            '@id': `${canonical}#webpage`,
-            url: canonical,
-            name: toolSeo.title,
-            description: toolSeo.description,
-            isPartOf: { '@id': `${SITE_URL}/#website` },
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'Explore Tools',
-                item: `${SITE_URL}/tools`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: activeTool.name,
-                item: canonical,
-              },
-            ],
-          },
-          {
-            '@type': 'SoftwareApplication',
-            name: activeTool.name,
-            applicationCategory: activeTool.category,
-            operatingSystem: 'Web',
-            url: activeTool.link,
-            description: activeTool.description,
-          },
-        ],
+        jsonLd: graph,
       }
     }
 
@@ -209,6 +241,7 @@ export default function App() {
         description: activeGuide.summary,
         path,
         robots: 'index, follow',
+        ogType: 'article',
         jsonLd: [
           organizationSchema,
           websiteSchema,
@@ -219,6 +252,14 @@ export default function App() {
             name: title,
             description: activeGuide.summary,
             isPartOf: { '@id': `${SITE_URL}/#website` },
+          },
+          {
+            '@type': 'Article',
+            headline: activeGuide.title,
+            description: activeGuide.summary,
+            mainEntityOfPage: canonical,
+            author: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
           },
           {
             '@type': 'BreadcrumbList',
@@ -313,13 +354,14 @@ export default function App() {
         description={seoData.description}
         path={seoData.path}
         robots={seoData.robots}
+        ogType={seoData.ogType}
         jsonLd={seoData.jsonLd}
       />
 
       <TopLeftLeaf />
 
       <Header
-        brandLogo="RSAGENCY Tools."
+        brandLogo="ZAQV."
         pageIndicator={PAGE_LABELS[route.page] || PAGE_LABELS.home}
         currentPage={route.page === 'toolDetail' ? 'tools' : route.page}
         onNavigatePath={navigatePath}
@@ -393,6 +435,10 @@ export default function App() {
 
         {(route.page === 'privacy' || route.page === 'terms') && (
           <LegalPage type={route.page} onNavigatePath={navigatePath} />
+        )}
+
+        {route.page === 'notFound' && (
+          <NotFoundPage onNavigatePath={navigatePath} />
         )}
       </main>
 

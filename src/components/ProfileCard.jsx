@@ -34,7 +34,7 @@ export default function ProfileCard({ toolCount, categoryCount, onExplore }) {
             Simple. Fast. Accessible.
           </p>
           <h2 className="mt-0.5 font-display text-xl font-bold tracking-tight text-[#FFFDF6] sm:text-2xl">
-            RSAGENCY Tools Hub
+            ZAQV Tools Hub
           </h2>
           <p className="mt-1 text-sm leading-snug text-[#DCD2B9]">
             {toolCount} curated online tools across {categoryCount} categories,

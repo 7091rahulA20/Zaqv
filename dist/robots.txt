@@ -15,4 +15,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://rsagency.com/sitemap.xml
+Sitemap: https://zaqv.vercel.app/sitemap.xml
